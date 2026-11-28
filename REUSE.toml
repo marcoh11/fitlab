@@ -1,0 +1,22 @@
+version = 1
+
+# Default: all code and configuration
+[[annotations]]
+path = "**"
+precedence = "aggregate"
+SPDX-FileCopyrightText = "2026 Marco Huanca"
+SPDX-License-Identifier = "AGPL-3.0-or-later"
+
+# 3D assets, textures and images
+[[annotations]]
+path = [
+  "assets-src/**",
+  "public/models/**",
+  "public/**/*.avif",
+  "public/**/*.ktx2",
+  "public/**/*.png",
+  "public/**/*.hdr",
+]
+precedence = "override"
+SPDX-FileCopyrightText = "2026 Marco Huanca"
+SPDX-License-Identifier = "CC-BY-SA-4.0"

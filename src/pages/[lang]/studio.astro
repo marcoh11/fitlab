@@ -1,0 +1,28 @@
+---
+// SPDX-FileCopyrightText: 2026 Marco Huanca
+// SPDX-License-Identifier: AGPL-3.0-or-later
+import Base from '../../layouts/Base.astro';
+import Stage from '../../components/Stage.astro';
+import AvatarWizard from '../../islands/AvatarWizard';
+import { getDict, getLangStaticPaths, useTranslations, type Lang } from '../../i18n';
+
+export const getStaticPaths = getLangStaticPaths;
+const lang = Astro.params.lang as Lang;
+const t = useTranslations(lang);
+---
+<Base lang={lang} title={t('studio.title')} path="studio/">
+  <main>
+    <Stage loading={t('studio.loading')} />
+    <AvatarWizard client:load t={getDict(lang)} />
+  </main>
+</Base>
+<style>
+  main {
+    flex: 1; display: grid; gap: 12px; padding: 12px 16px 0;
+    grid-template-rows: minmax(55dvh, 1fr) auto;
+    max-width: 1100px; width: 100%; margin: 0 auto;
+  }
+  @media (min-width: 820px) {
+    main { grid-template-columns: 1fr 340px; grid-template-rows: 1fr; min-height: 0; }
+  }
+</style>

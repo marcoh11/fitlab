@@ -1,0 +1,24 @@
+/* SPDX-FileCopyrightText: 2026 Marco Huanca */
+/* SPDX-License-Identifier: AGPL-3.0-or-later */
+:root {
+  --bg: #f4f2ee;
+  --surface: #ffffff;
+  --text: #1d1d22;
+  --muted: #6b6a70;
+  --accent: #2f6fed;
+  --border: #e2dfd8;
+  --radius: 14px;
+  color-scheme: light;
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+}
+a { color: var(--accent); }
+button, input { font: inherit; }

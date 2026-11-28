@@ -1,0 +1,30 @@
+---
+// SPDX-FileCopyrightText: 2026 Marco Huanca
+// SPDX-License-Identifier: AGPL-3.0-or-later
+import '../styles/global.css';
+import Footer from '../components/Footer.astro';
+import { useTranslations, type Lang } from '../i18n';
+
+interface Props { lang: Lang; title?: string; path: string }
+const { lang, title, path } = Astro.props;
+const t = useTranslations(lang);
+---
+<!-- SPDX-FileCopyrightText: 2026 Marco Huanca -->
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later -->
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="description" content={t('meta.description')} />
+    <meta name="theme-color" content="#f4f2ee" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="alternate" hreflang="es" href={`/es/${path}`} />
+    <link rel="alternate" hreflang="en" href={`/en/${path}`} />
+    <title>{title ? `${title} · fitlab` : t('meta.title')}</title>
+  </head>
+  <body>
+    <slot />
+    <Footer lang={lang} path={path} />
+  </body>
+</html>

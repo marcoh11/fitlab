@@ -1,0 +1,39 @@
+---
+// SPDX-FileCopyrightText: 2026 Marco Huanca
+// SPDX-License-Identifier: AGPL-3.0-or-later
+interface Props { loading: string }
+const { loading } = Astro.props;
+---
+<div class="stage">
+  <canvas id="viewer" aria-label="3D viewer"></canvas>
+  <p class="loading" id="viewer-loading">{loading}</p>
+</div>
+<style>
+  .stage {
+    position: relative; background: var(--surface); border-radius: var(--radius);
+    border: 1px solid var(--border); overflow: hidden; min-height: 55dvh;
+  }
+  canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; display: block; }
+  .loading {
+    position: absolute; inset: 0; display: grid; place-items: center; margin: 0;
+    color: var(--muted); pointer-events: none;
+  }
+</style>
+<script>
+  // three.js is loaded with a dynamic import after the page is idle,
+  // so it never blocks the initial render (LCP).
+  const canvas = document.getElementById('viewer') as HTMLCanvasElement;
+  const loading = document.getElementById('viewer-loading')!;
+
+  const start = async () => {
+    const [{ Viewer }, { $viewerReady }] = await Promise.all([
+      import('../viewer/Viewer'),
+      import('../stores/outfit'),
+    ]);
+    $viewerReady.subscribe((ready) => ready && loading.remove());
+    new Viewer(canvas);
+  };
+
+  if ('requestIdleCallback' in window) requestIdleCallback(start, { timeout: 1500 });
+  else setTimeout(start, 200);
+</script>

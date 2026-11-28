@@ -1,0 +1,31 @@
+---
+// SPDX-FileCopyrightText: 2026 Marco Huanca
+// SPDX-License-Identifier: AGPL-3.0-or-later
+import Base from '../../layouts/Base.astro';
+import { getLangStaticPaths, useTranslations, type Lang } from '../../i18n';
+
+export const getStaticPaths = getLangStaticPaths;
+const lang = Astro.params.lang as Lang;
+const t = useTranslations(lang);
+---
+<Base lang={lang} path="">
+  <main>
+    <p class="brand">fitlab</p>
+    <h1>{t('landing.headline')}</h1>
+    <p class="sub">{t('landing.subtitle')}</p>
+    <a class="cta" href={`/${lang}/studio/`}>{t('landing.cta')}</a>
+  </main>
+</Base>
+<style>
+  main {
+    flex: 1; display: flex; flex-direction: column; justify-content: center;
+    max-width: 36rem; margin: 0 auto; padding: 2rem 16px;
+  }
+  .brand { font-weight: 700; letter-spacing: 0.04em; color: var(--accent); margin: 0; }
+  h1 { font-size: clamp(2rem, 7vw, 3.2rem); line-height: 1.05; margin: 0.5rem 0 1rem; }
+  .sub { color: var(--muted); font-size: 1.1rem; line-height: 1.5; margin: 0 0 2rem; }
+  .cta {
+    align-self: flex-start; background: var(--accent); color: #fff; text-decoration: none;
+    padding: 0.85rem 1.4rem; border-radius: 999px; font-weight: 600;
+  }
+</style>

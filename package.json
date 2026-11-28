@@ -1,0 +1,35 @@
+{
+  "name": "fitlab",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "license": "AGPL-3.0-or-later",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check",
+    "lhci": "lhci autorun",
+    "assets:body": "/Applications/Blender.app/Contents/MacOS/Blender -b --python scripts/blender/make_mannequin.py -- --out assets-src/body",
+    "assets:build": "bun scripts/build-assets.ts"
+  },
+  "dependencies": {
+    "@astrojs/preact": "^6.1.6",
+    "@nanostores/preact": "^1.1.1",
+    "@preact/signals": "^2.11.4",
+    "astro": "^7.4.13",
+    "nanostores": "^1.5.5",
+    "preact": "^11.2.0",
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@gltf-transform/core": "^4.5.1",
+    "@gltf-transform/extensions": "^4.5.1",
+    "@gltf-transform/functions": "^4.5.1",
+    "@lhci/cli": "^0.16.1",
+    "@types/three": "^0.187.0",
+    "meshoptimizer": "^1.3.0",
+    "typescript": "6"
+  }
+}
